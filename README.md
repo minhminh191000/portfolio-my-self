@@ -50,6 +50,46 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Run with Docker
+
+```bash
+docker compose up -d --build          # serves on http://127.0.0.1:8088
+PORT=8090 docker compose up -d --build
+```
+
+The image is `nginx:alpine` with gzip, asset caching and a `/healthz` endpoint. The port is bound to `127.0.0.1` only, so the site is reachable from outside only through the tunnel.
+
+## Deploy behind Cloudflare Tunnel
+
+For a server that already runs a **CLI-managed named tunnel** (`cloudflared` as a systemd service):
+
+```bash
+git clone https://github.com/minhminh191000/portfolio-my-self.git
+cd portfolio-my-self
+./deploy/deploy.sh                                   # → portfolio.minhnguyendev.io.vn
+./deploy/deploy.sh me.migor.site                     # any hostname on a Cloudflare zone
+PORT=8090 TUNNEL_NAME=home ./deploy/deploy.sh        # override port / tunnel
+```
+
+The script:
+
+1. Runs `git pull`.
+2. Runs `docker compose up -d --build` and waits for `/healthz`.
+3. Adds `hostname → http://localhost:PORT` to the tunnel's `config.yml`, above the catch-all rule. It keeps a timestamped backup and skips the step if the rule is already there.
+4. Runs `cloudflared tunnel route dns <tunnel> <hostname>`.
+5. Validates the ingress rules (it restores the backup if they are invalid), then restarts `cloudflared`.
+
+To redeploy after a code change, run the same command again.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `HOSTNAME_PUBLIC` / 1st arg | `portfolio.minhnguyendev.io.vn` | public hostname |
+| `PORT` | `8088` | local port of the container |
+| `TUNNEL_NAME` | `home` | named tunnel |
+| `CF_CONFIG` | `/etc/cloudflared/config.yml`, then `~/.cloudflared/config.yml` | tunnel config file |
+| `CF_SERVICE` | `cloudflared` | systemd unit to restart |
+| `SKIP_PULL` | `0` | set to `1` to skip `git pull` |
+
 ## Publish with GitHub Pages
 
 1. In the repo, go to **Settings → Pages**.

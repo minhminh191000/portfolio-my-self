@@ -1,0 +1,6 @@
+.git
+.github
+deploy/deploy.sh
+README.md
+*.md
+.nojekyll

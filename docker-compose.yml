@@ -1,0 +1,9 @@
+services:
+  portfolio:
+    build: .
+    image: portfolio-my-self:latest
+    container_name: portfolio-my-self
+    restart: unless-stopped
+    # Bound to localhost only: the public entry point is the Cloudflare Tunnel
+    ports:
+      - "127.0.0.1:${PORT:-8088}:80"
