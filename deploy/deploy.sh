@@ -115,12 +115,24 @@ esac
 
 # ---------- 4. DNS route ----------
 c_info "Routing DNS $HOSTNAME_PUBLIC → tunnel $TUNNEL_NAME"
-if out="$(cloudflared tunnel route dns "$TUNNEL_NAME" "$HOSTNAME_PUBLIC" 2>&1)"; then
-  c_ok "DNS record created"
+out="$(cloudflared tunnel route dns "$TUNNEL_NAME" "$HOSTNAME_PUBLIC" 2>&1)" && rc=0 || rc=$?
+echo "$out" | sed 's/^/    /'
+# cloudflared creates the record in the zone of ~/.cloudflared/cert.pem.
+# For a hostname on another zone it silently appends that zone
+# (e.g. portfolio.minhnguyendev.io.vn.migor.site), so check what it really made.
+made="$(echo "$out" | grep -oE '[A-Za-z0-9._-]+\.[A-Za-z]{2,}' | grep -F "$HOSTNAME_PUBLIC" | grep -v "cfargotunnel" | head -n1 || true)"
+TUNNEL_ID="$(awk -F': *' '/^tunnel:/{print $2; exit}' "$CF_CONFIG" 2>/dev/null || true)"
+if [ -n "$made" ] && [ "$made" != "$HOSTNAME_PUBLIC" ]; then
+  c_warn "cloudflared created '$made' instead of '$HOSTNAME_PUBLIC':"
+  c_warn "your cert.pem belongs to a different Cloudflare zone."
+  echo "    Fix: in the Cloudflare dashboard, zone of $HOSTNAME_PUBLIC → DNS → Add record:"
+  echo "         Type CNAME · Name ${HOSTNAME_PUBLIC%%.*} · Target ${TUNNEL_ID:-<TUNNEL_ID>}.cfargotunnel.com · Proxied ON"
+  echo "    (and delete the wrong record '$made')"
+elif [ "$rc" -eq 0 ]; then
+  c_ok "DNS record ready"
 elif echo "$out" | grep -qi "already exists"; then
   c_ok "DNS record already exists"
 else
-  echo "$out"
   c_warn "DNS route failed. If the record points elsewhere, delete it in the Cloudflare dashboard and run again."
 fi
 
