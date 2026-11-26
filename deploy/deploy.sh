@@ -63,7 +63,9 @@ fi
 
 # ---------- 2. Build & run container ----------
 c_info "Building and starting the container"
-PORT="$PORT" docker compose up -d --build --remove-orphans
+VERSION="$(git rev-parse --short HEAD 2>/dev/null || date +%s)"
+c_info "Version  : $VERSION"
+VERSION="$VERSION" PORT="$PORT" docker compose up -d --build --remove-orphans
 
 for i in $(seq 1 20); do
   if curl -fsS "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1; then c_ok "Container is healthy on 127.0.0.1:$PORT"; break; fi

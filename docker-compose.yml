@@ -1,6 +1,9 @@
 services:
   portfolio:
-    build: .
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-dev}
     image: portfolio-my-self:latest
     container_name: portfolio-my-self
     restart: unless-stopped
