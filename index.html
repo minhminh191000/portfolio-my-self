@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nguyen Van Minh — Odoo Developer · ERP &amp; MES</title>
+  <meta name="description" content="Nguyen Van Minh — Odoo Developer and Technical Lead with 5+ years building Odoo ERP and MES systems (Odoo 13–19) for manufacturing, HR, retail and e-commerce.">
+  <meta property="og:title" content="Nguyen Van Minh — Odoo Developer · ERP & MES">
+  <meta property="og:description" content="5+ years building Odoo ERP & MES systems, from custom modules to a ~10-factory production architecture.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F0C1A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0C1A'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='%232EC4C9'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="logo" href="#top"><span class="c-teal">&lt;</span>minh<span class="c-amber">.dev</span><span class="c-teal">/&gt;</span></a>
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav__links" id="navLinks">
+        <a href="#work"><span>01.</span> Work</a>
+        <a href="#experience"><span>02.</span> Experience</a>
+        <a href="#skills"><span>03.</span> Skills</a>
+        <a href="#contact"><span>04.</span> Contact</a>
+        <a class="btn btn--teal" href="assets/files/CV_Nguyen_Van_Minh.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero wrap" id="top">
+    <div class="hero__text">
+      <p class="status reveal"><span class="pulse"></span>Available for Odoo ERP / MES projects</p>
+      <p class="prompt reveal">&gt; whoami</p>
+      <h1 class="hero__name reveal">Nguyen Van Minh</h1>
+      <p class="typed reveal" aria-label="Odoo Developer, ERP and MES Architect, Technical Lead"><span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lead reveal">5+ years building and maintaining Odoo ERP and MES systems (Odoo 13–19) for manufacturing, HR, retail and e-commerce — from custom modules and version upgrades to the core architecture of a ~10-factory production system.</p>
+      <div class="actions reveal">
+        <a class="btn btn--accent magnetic" href="#work">See my work ↘</a>
+        <a class="btn btn--ghost magnetic" href="#contact">Let’s talk</a>
+      </div>
+    </div>
+    <div class="hero__photo reveal">
+      <div class="frame" id="tilt">
+        <div class="frame__ring"></div>
+        <div class="frame__back"></div>
+        <img src="assets/img/portrait.jpg" width="720" height="960" alt="Portrait of Nguyen Van Minh">
+        <span class="chip chip--1">Odoo <b>19</b></span>
+        <span class="chip chip--2">MRP · MES</span>
+        <span class="chip chip--3">Python · PostgreSQL</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-label="Technologies">
+    <div class="marquee__track" id="marquee"></div>
+  </div>
+
+  <section class="wrap stats" id="stats"></section>
+
+  <section class="wrap section" id="work">
+    <div class="section__head">
+      <h2 class="h2 reveal"><span class="num">01.</span>Selected work</h2>
+      <div class="tabs reveal" role="group" aria-label="Filter projects" id="tabs"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <details class="all-projects reveal">
+      <summary>See all 15 projects</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Year</th><th>Technology</th><th>Project</th><th>Scope</th></tr></thead>
+          <tbody id="projectTable"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="wrap section" id="experience">
+    <h2 class="h2 reveal"><span class="num">02.</span>Experience</h2>
+    <div class="jobs" id="jobs"></div>
+  </section>
+
+  <section class="wrap section skills" id="skills">
+    <div class="skills__left">
+      <h2 class="h2 reveal"><span class="num">03.</span>Toolbox</h2>
+      <p class="muted reveal">Hands-on with every Odoo release from 13 to 19 — including migrations 13→16 and 14→16 with zero data loss.</p>
+      <div class="bars" id="bars"></div>
+      <div class="edu reveal">
+        <h3>Education &amp; training</h3>
+        <p><b>B.Eng. Information Technology</b><br>Academy of Cryptography Techniques (KMA), Hanoi · 2018–2023</p>
+        <p><b>Odoo 15 Training · 8 weeks</b><br>Odoo China branch · 2022–2023</p>
+        <p><b>Instructor</b><br>Hanoi Youth Informatics Competition XXVIII · 2023–2024</p>
+      </div>
+    </div>
+    <div class="skills__right" id="skillGroups"></div>
+  </section>
+
+  <section class="wrap section" id="contact">
+    <div class="contact reveal">
+      <p class="mono c-teal">04. What’s next?</p>
+      <h2 class="contact__title">Need an Odoo system that factories actually run on?</h2>
+      <p class="muted">ERP, MES, upgrades or integrations — tell me what you are building.</p>
+      <div class="actions" id="contactLinks"></div>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> Nguyen Van Minh · Hanoi</span>
+    <span>built on Python &amp; the Odoo ORM</span>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
