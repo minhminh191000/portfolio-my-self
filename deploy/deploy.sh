@@ -131,13 +131,36 @@ if ! $SUDO cloudflared tunnel --config "$CF_CONFIG" ingress validate; then
   die "Ingress validation failed"
 fi
 
-# Note: no "list-unit-files | grep -q" here — under pipefail, grep closing the
-# pipe early makes systemctl fail with SIGPIPE and the check wrongly says "missing".
-if systemctl cat "$CF_SERVICE.service" >/dev/null 2>&1; then
-  [ "$RESULT" != "unchanged" ] && { $SUDO systemctl restart "$CF_SERVICE"; c_ok "Restarted $CF_SERVICE"; }
-  systemctl is-active --quiet "$CF_SERVICE" || die "$CF_SERVICE is not running: journalctl -u $CF_SERVICE -n 50"
+# Find how cloudflared runs: system unit, user unit, or a bare process.
+# (No "cmd | grep -q": under pipefail that can fail with SIGPIPE.)
+find_unit() {  # $1 = "" for system units, "--user" for user units
+  local names
+  names="$(systemctl $1 list-units --type=service --all --no-legend --plain 2>/dev/null | awk '{print $1}')" || true
+  printf '%s\n' "$names" | grep -E "^${CF_SERVICE}(@[^.]*)?\.service$" | head -n1 || true
+  printf '%s\n' "$names" | grep -i 'cloudflared' | head -n1 || true
+}
+UNIT="$(find_unit "" | head -n1)"; SCOPE=""
+if [ -z "$UNIT" ]; then UNIT="$(find_unit --user | head -n1)"; [ -n "$UNIT" ] && SCOPE="--user"; fi
+
+if [ -n "$UNIT" ]; then
+  SYSCTL="systemctl $SCOPE"; [ -z "$SCOPE" ] && SYSCTL="$SUDO systemctl"
+  c_ok "Found cloudflared unit: $UNIT ${SCOPE:+(user)}"
+  # Restart when the rule changed, when FORCE_RESTART=1, or when the service
+  # started before the config was last edited (it is still on the old rules).
+  cfg_ts="$(stat -c %Y "$CF_CONFIG")"
+  started="$(systemctl $SCOPE show -p ActiveEnterTimestamp --value "$UNIT" 2>/dev/null || true)"
+  started_ts="$( [ -n "$started" ] && date -d "$started" +%s 2>/dev/null || echo 0)"
+  if [ "$RESULT" != "unchanged" ] || [ "${FORCE_RESTART:-0}" = "1" ] || [ "$started_ts" -lt "$cfg_ts" ]; then
+    $SYSCTL restart "$UNIT"; sleep 2; c_ok "Restarted $UNIT"
+  else
+    c_ok "$UNIT already runs the current config"
+  fi
+  systemctl $SCOPE is-active --quiet "$UNIT" || die "$UNIT is not running: journalctl ${SCOPE} -u $UNIT -n 50"
 else
-  c_warn "No systemd unit '$CF_SERVICE' found. Restart cloudflared yourself to load the new rule."
+  c_warn "No systemd unit for cloudflared was found. Running cloudflared processes:"
+  pgrep -af cloudflared || echo "  (none: the tunnel is not running at all)"
+  c_warn "Restart that process so it loads the new rule, or install it as a service:"
+  echo "    sudo cloudflared --config $CF_CONFIG service install && sudo systemctl enable --now cloudflared"
 fi
 
 $SUDO cloudflared tunnel --config "$CF_CONFIG" ingress rule "https://$HOSTNAME_PUBLIC" || true

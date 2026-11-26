@@ -87,7 +87,8 @@ To redeploy after a code change, run the same command again.
 | `PORT` | `8088` | local port of the container |
 | `TUNNEL_NAME` | `home` | named tunnel |
 | `CF_CONFIG` | `/etc/cloudflared/config.yml`, then `~/.cloudflared/config.yml` | tunnel config file |
-| `CF_SERVICE` | `cloudflared` | systemd unit to restart |
+| `CF_SERVICE` | `cloudflared` | systemd unit to restart (other `*cloudflared*` units, system or `--user`, are detected automatically) |
+| `FORCE_RESTART` | `0` | set to `1` to always restart cloudflared |
 | `SKIP_PULL` | `0` | set to `1` to skip `git pull` |
 
 ## Publish with GitHub Pages
