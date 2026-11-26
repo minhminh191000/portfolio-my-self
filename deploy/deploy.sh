@@ -131,7 +131,9 @@ if ! $SUDO cloudflared tunnel --config "$CF_CONFIG" ingress validate; then
   die "Ingress validation failed"
 fi
 
-if systemctl list-unit-files | grep -q "^$CF_SERVICE.service"; then
+# Note: no "list-unit-files | grep -q" here — under pipefail, grep closing the
+# pipe early makes systemctl fail with SIGPIPE and the check wrongly says "missing".
+if systemctl cat "$CF_SERVICE.service" >/dev/null 2>&1; then
   [ "$RESULT" != "unchanged" ] && { $SUDO systemctl restart "$CF_SERVICE"; c_ok "Restarted $CF_SERVICE"; }
   systemctl is-active --quiet "$CF_SERVICE" || die "$CF_SERVICE is not running: journalctl -u $CF_SERVICE -n 50"
 else
