@@ -4,9 +4,10 @@
    ========================================================== */
 
 const CONFIG = {
-  email: '[YOUR EMAIL]',      // e.g. 'minh@example.com'
-  phone: '[YOUR PHONE]',      // e.g. '+84 912 345 678'
-  website: 'https://migor.site',
+  email: 'Minh2k3k4k@gmail.com',
+  phone: '0328 716 036',
+  phoneLink: '+84328716036',
+  website: 'https://portfolio.minhnguyendev.io.vn',
   github: 'https://github.com/minhminh191000',
 };
 
@@ -120,8 +121,7 @@ function render() {
 
   const links = [
     `<a class="btn btn--amber magnetic" href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`,
-    `<a class="btn btn--ghost magnetic" href="tel:${esc(CONFIG.phone.replace(/\s/g, ''))}">${esc(CONFIG.phone)}</a>`,
-    `<a class="btn btn--ghost magnetic" href="${esc(CONFIG.website)}" target="_blank" rel="noopener">${esc(CONFIG.website.replace(/^https?:\/\//, ''))} ↗</a>`,
+    `<a class="btn btn--ghost magnetic" href="tel:${esc(CONFIG.phoneLink || CONFIG.phone.replace(/\s/g, ''))}">${esc(CONFIG.phone)}</a>`,
     `<a class="btn btn--ghost magnetic" href="${esc(CONFIG.github)}" target="_blank" rel="noopener">GitHub ↗</a>`,
   ];
   $('#contactLinks').innerHTML = links.join('');

@@ -36,7 +36,7 @@ Open `assets/js/main.js` and fill in `CONFIG` at the top:
 const CONFIG = {
   email: 'you@example.com',
   phone: '+84 ...',
-  website: 'https://migor.site',
+  website: 'https://portfolio.minhnguyendev.io.vn',
   github: 'https://github.com/minhminh191000',
 };
 ```
