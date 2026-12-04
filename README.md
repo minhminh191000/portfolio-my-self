@@ -1,6 +1,6 @@
 # Portfolio — Nguyen Van Minh
 
-Personal portfolio of **Nguyen Van Minh**, Odoo Developer & Technical Lead (ERP · MES, Odoo 13–19).
+Personal portfolio of **Nguyen Van Minh**, Odoo Developer & Team Lead (ERP · MES, Odoo 13–19).
 
 A static site: plain HTML, CSS and JavaScript. It has no build step and no dependencies.
 

@@ -11,7 +11,7 @@ const CONFIG = {
   github: 'https://github.com/minhminh191000',
 };
 
-const ROLES = ['Odoo Developer', 'ERP & MES Architect', 'Technical Lead', 'Integration Engineer'];
+const ROLES = ['Odoo Developer', 'ERP & MES Architect', 'Team Lead', 'Integration Engineer'];
 
 const TICKER = ['Odoo 13–19', 'MRP', 'MES', 'Quality', 'Payroll', 'Shopee', 'Lazada', 'VNPay', 'Viettel Post', 'MISA', 'PostgreSQL', 'Docker'];
 
@@ -55,8 +55,7 @@ const ALL_PROJECTS = [
 ];
 
 const JOBS = [
-  { year: '2026 — now', role: 'Odoo Developer', company: 'STP Software', points: ['Develop CRM and integrate Odoo 18 with Pancake, Viettel Post, Viettel fulfillment, J&T Express and MISA accounting for Nam Y Duong.'] },
-  { year: '2024 — 2026', role: 'Odoo Technical Lead', company: 'Solutions for Smart Factory JSC', points: ['Lead an Odoo team across ERP and MES projects: technical design, effort estimation, task assignment and code review on GitLab.', 'Designed the core architecture of a production management system for ~10 factories (VDI), leading 6 developers.', 'Develop Odoo 19 MES modules for equipment, quality and production management (Stock, MRP, Quality).', 'Lead maintenance of an Odoo 15 HRM for 5,000+ employees: Payroll, Overtime, face-recognition Attendance, Flutter mobile API.', 'Upgraded custom modules of legacy systems from Odoo 13, 14 and 15 to Odoo 15, 16 and 17 with zero data loss.'] },
+  { year: '2024 — 2026', role: 'Odoo Team Lead', company: 'Solutions for Smart Factory JSC', points: ['Lead an Odoo team across ERP and MES projects: technical design, effort estimation, task assignment and code review on GitLab.', 'Designed the core architecture of a production management system for ~10 factories (VDI), leading 6 developers.', 'Develop Odoo 19 MES modules for equipment, quality and production management (Stock, MRP, Quality).', 'Lead maintenance of an Odoo 15 HRM for 5,000+ employees: Payroll, Overtime, face-recognition Attendance, Flutter mobile API.', 'Upgraded custom modules of legacy systems from Odoo 13, 14 and 15 to Odoo 15, 16 and 17 with zero data loss.'] },
   { year: '2023 — 2024', role: 'Odoo / Python Developer', company: 'B&K Software', points: ['Integrated Odoo 16 with Shopee, Lazada, Magento and WooCommerce via webhooks and REST APIs to sync orders and products.', 'Upgraded Odoo 13 to 16 in a team of 4 developers (base modules, custom modules, database), validated by unit tests and UAT.', 'Supported and extended Sales, Inventory and Accounting for 3 clients on Odoo 13–16, including custom QWeb reports.'] },
   { year: '2021 — 2023', role: 'Odoo / Python Developer', company: 'Tinh Van Software', points: ['Customized Odoo 15 HR (Employees, Recruitment, Time Off, Attendance, Appraisal) as both Developer and BA.', 'Designed the full REST API for an inter-store transfer platform with Django REST Framework and role-based access control (team of 8).', 'Built a Flask / PostgreSQL employee management application with Excel bulk import and bulk email.'] },
 ];
@@ -106,8 +105,8 @@ function render() {
   $('#projectTable').innerHTML = ALL_PROJECTS.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 
   $('#jobs').innerHTML = JOBS.map((j, i) => `
-    <div class="job reveal${i === 1 ? ' is-open' : ''}">
-      <button class="job__head" type="button" aria-expanded="${i === 1}" aria-controls="job-${i}">
+    <div class="job reveal${i === 0 ? ' is-open' : ''}">
+      <button class="job__head" type="button" aria-expanded="${i === 0}" aria-controls="job-${i}">
         <span class="job__year">${esc(j.year)}</span>
         <span class="job__role">${esc(j.role)} <span>@ ${esc(j.company)}</span></span>
         <span class="job__plus" aria-hidden="true">+</span>
