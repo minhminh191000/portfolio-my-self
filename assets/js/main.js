@@ -27,7 +27,7 @@ const FEATURED = [
   { name: 'MES — Manufacturing Execution', cat: 'MES', year: '2025–now', metric: 'Odoo 19', scope: 'Equipment, quality and production management built on Stock, MRP and Quality.', tags: ['Odoo 19', 'MRP', 'Quality'] },
   { name: 'Production management — VDI', cat: 'MES', year: '2024', metric: '~10 factories', scope: 'Core architecture for ~10 factories, code review and Workflow PBM, leading 6 developers.', tags: ['Odoo 16', 'Architecture', 'Team lead'] },
   { name: 'HRM — Global AI (VinFast Thinh Cuong)', cat: 'ERP', year: '2025', metric: '5,000+', scope: 'HR, Payroll, Overtime and face-recognition Attendance, with a Flutter mobile API.', tags: ['Odoo 15', 'Payroll', 'Flutter API'] },
-  { name: 'ERP — Nam Y Duong', cat: 'Integration', year: '2026–now', metric: '5 systems', scope: 'CRM plus integrations with Pancake, Viettel Post, Viettel fulfillment, J&T Express and MISA.', tags: ['Odoo 18', 'REST', 'MISA'] },
+  { name: 'ERP — Nam Y Duong (freelance)', cat: 'Integration', year: '2026–now', metric: '5 systems', scope: 'Freelance project: CRM plus integrations with Pancake, Viettel Post, Viettel fulfillment, J&T Express and MISA.', tags: ['Odoo 18', 'REST', 'MISA'] },
   { name: 'E-commerce marketplace sync', cat: 'Integration', year: '2023–2024', metric: '4 channels', scope: 'Two-way order and product sync with Shopee, Lazada, Magento and WooCommerce.', tags: ['Odoo 16', 'Webhooks', 'REST'] },
   { name: 'Odoo upgrade — Factory Z114', cat: 'Upgrade', year: '2024–2025', metric: '30 modules', scope: 'Sole developer: 30 custom modules and database migrated and tested, Odoo 14 → 16.', tags: ['Odoo 14→16', 'Migration'] },
   { name: 'Odoo upgrade — IMPIRIX', cat: 'Upgrade', year: '2023–2024', metric: '13 → 16', scope: 'Base modules, custom modules, database and unit tests in a team of 4 developers.', tags: ['Odoo 13→16', 'Unit tests'] },
@@ -37,7 +37,7 @@ const FEATURED = [
 
 const ALL_PROJECTS = [
   ['2026', 'Odoo 20', 'Odoo × Zalo AI agent (personal project)', 'Personal Zalo account connected to Odoo, with an AI agent'],
-  ['2026–Now', 'Odoo 18', 'ERP — Nam Y Duong', 'CRM; integration with Pancake, Viettel Post, Viettel fulfillment, J&T Express and MISA'],
+  ['2026–Now', 'Odoo 18', 'ERP — Nam Y Duong (freelance)', 'CRM; integration with Pancake, Viettel Post, Viettel fulfillment, J&T Express and MISA'],
   ['2025–Now', 'Odoo 19', 'MES — Manufacturing Execution System', 'Equipment, quality and production management (Stock, MRP, Quality, MES)'],
   ['2025', 'Odoo 15, Flutter API', 'HRM — Global AI (VinFast Thinh Cuong)', 'Team lead; HR, Payroll, Overtime, face-recognition Attendance for 5,000+ employees'],
   ['2024–2025', 'Odoo 14 → 16', 'Odoo upgrade — Factory Z114', 'Sole developer; 30 custom modules and database migrated and tested'],
