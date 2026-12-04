@@ -17,12 +17,13 @@ const TICKER = ['Odoo 13–19', 'MRP', 'MES', 'Quality', 'Payroll', 'Shopee', 'L
 
 const STATS = [
   { value: 5, prefix: '', suffix: '+', label: 'years on Odoo ERP & MES' },
-  { value: 15, prefix: '', suffix: '', label: 'delivered projects' },
+  { value: 16, prefix: '', suffix: '', label: 'projects shipped' },
   { value: 5000, prefix: '', suffix: '+', label: 'employees on an HRM I led' },
   { value: 10, prefix: '~', suffix: '', label: 'factories on an architecture I designed' },
 ];
 
 const FEATURED = [
+  { name: 'Odoo × Zalo AI agent', cat: 'Personal', year: '2026', metric: 'Odoo 20', scope: 'Personal project: a personal Zalo account connected to Odoo, with an AI agent.', tags: ['Odoo 20', 'Zalo', 'AI agent'] },
   { name: 'MES — Manufacturing Execution', cat: 'MES', year: '2025–now', metric: 'Odoo 19', scope: 'Equipment, quality and production management built on Stock, MRP and Quality.', tags: ['Odoo 19', 'MRP', 'Quality'] },
   { name: 'Production management — VDI', cat: 'MES', year: '2024', metric: '~10 factories', scope: 'Core architecture for ~10 factories, code review and Workflow PBM, leading 6 developers.', tags: ['Odoo 16', 'Architecture', 'Team lead'] },
   { name: 'HRM — Global AI (VinFast Thinh Cuong)', cat: 'ERP', year: '2025', metric: '5,000+', scope: 'HR, Payroll, Overtime and face-recognition Attendance, with a Flutter mobile API.', tags: ['Odoo 15', 'Payroll', 'Flutter API'] },
@@ -35,6 +36,7 @@ const FEATURED = [
 ];
 
 const ALL_PROJECTS = [
+  ['2026', 'Odoo 20', 'Odoo × Zalo AI agent (personal project)', 'Personal Zalo account connected to Odoo, with an AI agent'],
   ['2026–Now', 'Odoo 18', 'ERP — Nam Y Duong', 'CRM; integration with Pancake, Viettel Post, Viettel fulfillment, J&T Express and MISA'],
   ['2025–Now', 'Odoo 19', 'MES — Manufacturing Execution System', 'Equipment, quality and production management (Stock, MRP, Quality, MES)'],
   ['2025', 'Odoo 15, Flutter API', 'HRM — Global AI (VinFast Thinh Cuong)', 'Team lead; HR, Payroll, Overtime, face-recognition Attendance for 5,000+ employees'],
