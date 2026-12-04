@@ -6,6 +6,7 @@ A static site: plain HTML, CSS and JavaScript. It has no build step and no depen
 
 ## Effects
 
+- **English / Tiếng Việt** switch in the nav. The choice is remembered, `?lang=vi` / `?lang=en` links work, and first-time visitors get the language of their browser
 - Typing headline that cycles through roles, with a blinking caret
 - Cursor spotlight, a scroll progress bar, and a sticky nav that blurs once you scroll
 - 3D tilt on the portrait, with floating tech chips
@@ -41,7 +42,7 @@ const CONFIG = {
 };
 ```
 
-Projects, experience and skills are plain arrays in the same file. To update the CV download, replace `assets/files/CV_Nguyen_Van_Minh.pdf`.
+Projects, experience and skills are plain arrays in the same file. Any text can be a plain string, or `{ en: '…', vi: '…' }` for a different wording per language; interface labels live in `UI`. To update the CV download, replace `assets/files/CV_Nguyen_Van_Minh.pdf`.
 
 ## Run locally
 
